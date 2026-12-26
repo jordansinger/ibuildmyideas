@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --systemBackground: light-dark(#fff, #000);
+  --label: light-dark(#000, #fff);
+  --systemGray5: light-dark(#e5e5ea, #2c2c2e);
+  --edge: clamp(20px, 4.5vw, 88px);
+  --gap: clamp(10px, 1.2vw, 24px);
+  --height: 50svh;
+  background: var(--systemBackground);
+  color: var(--label);
+}
+
+* { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+body { margin: 0; }
+
+main {
+  display: grid;
+  gap: var(--edge);
+  padding-block: var(--edge);
+}
+
+section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+h2 {
+  margin: 0;
+  padding-inline-start: var(--edge);
+  font: 600 17px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.row {
+  display: flex;
+  gap: var(--gap);
+  padding-inline: var(--edge);
+  overflow-x: auto;
+  min-width: 0;
+  height: max(280px, var(--height));
+}
+
+.row > div {
+  flex: none;
+  aspect-ratio: var(--ratio);
+  background: var(--systemGray5);
+}
+
+.below { --height: 73svh; }
+.below h2 { order: 1; }
+
+.beside { --height: 39svh; }
+.beside section { grid-template-columns: max(12rem, 18vw) minmax(0, 1fr); }
+.beside .row { padding-inline-start: 0; }
+
+@media (max-width: 640px) {
+  :root { --height: 40svh; --edge: 24px; }
+  .below { --height: 56svh; }
+  .beside { --height: 36svh; }
+  .beside section { grid-template-columns: 7.6rem minmax(0, 1fr); gap: 8px; }
+  .beside h2 { padding-inline-start: 14px; }
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .row { height: max(var(--height), 30vw); }
+}

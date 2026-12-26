@@ -1,0 +1,65 @@
+.beside {
+  --secondaryLabel: light-dark(rgb(60 60 67 / 60%), rgb(235 235 245 / 60%));
+  --systemBlue: light-dark(#007aff, #0a84ff);
+  font: 400 0.9375rem/1.35 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.beside section {
+  grid-template-columns: calc(var(--edge) + clamp(11rem, 14vw, 14rem)) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 72px);
+}
+
+.beside header {
+  padding-inline-start: var(--edge);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.cobot {
+  border-radius: 23%;
+}
+
+.beside h2 {
+  margin: 15px 0 5px;
+  padding: 0;
+}
+
+.beside p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.beside a {
+  margin-top: 10px;
+  color: var(--systemBlue);
+  text-decoration: none;
+}
+
+.beside a:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.date {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 0.8125rem;
+  color: var(--secondaryLabel);
+}
+
+@media (max-width: 640px) {
+  .beside {
+    --edge: clamp(14px, 4.5vw, 24px);
+    font-size: 0.875rem;
+  }
+  .beside section {
+    grid-template-columns: max(9rem, 39vw) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .icon { width: 36px; height: 36px; }
+}

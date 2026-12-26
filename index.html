@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1c1e" />
     <title>Jordan Singer</title>
     <meta name="description" content="I build my ideas" />
     <link rel="icon" type="image/png" href="images/favicon.png" />
     <meta property="og:title" content="Jordan Singer" />
     <meta property="og:description" content="I build my ideas" />
-    <meta
-      property="og:image"
-      content="https://ibuildmyideas.com/images/og.png"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image" content="https://ibuildmyideas.com/images/jsngr.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="400" />
+    <meta property="og:image:height" content="400" />
+    <meta property="og:image:alt" content="Portrait of Jordan Singer" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Jordan Singer" />
     <meta name="twitter:description" content="I build my ideas" />
-    <meta
-      name="twitter:image"
-      content="https://ibuildmyideas.com/images/og.png"
-    />
+    <meta name="twitter:image" content="https://ibuildmyideas.com/images/jsngr.jpg" />
+    <meta name="twitter:image:alt" content="Portrait of Jordan Singer" />
     <script>
       (function (i, s, o, g, r, a, m) {
         i["GoogleAnalyticsObject"] = r;
@@ -43,32 +45,1134 @@
       ga("create", "UA-20832881-8", "auto");
       ga("send", "pageview");
     </script>
+    <link rel="stylesheet" href="/layouts/layout.css">
+    <link rel="stylesheet" href="/layouts/beside.css">
     <style>
-      * {
-        margin: 0;
+      :root {
+        --tertiaryLabel: light-dark(rgb(60 60 67 / 30%), rgb(235 235 245 / 30%));
+        --secondarySystemBackground: light-dark(#f2f2f7, #1c1c1e);
+        --tertiarySystemBackground: light-dark(#fff, #2c2c2e);
+        --systemFill: light-dark(rgb(120 120 128 / 20%), rgb(120 120 128 / 36%));
+        background-color: var(--secondarySystemBackground);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .beside {
+        background-color: var(--secondarySystemBackground);
+        --gutter: max(var(--edge), (100vw - 960px) / 2);
+        accent-color: var(--label);
+      }
+
+      .beside a { color: var(--label); }
+      .beside a:hover {
+        color: var(--secondaryLabel);
+        text-decoration: none;
+      }
+
+      .site-header, main {
+        margin-inline: var(--gutter);
+      }
+
+      .beside .site-header {
+        display: flex;
+        flex-flow: row wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        height: 64px;
         padding: 0;
       }
-      html, body {
-        height: 100%;
-        width: 100%;
+
+      .site-header h1 a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        :root { scroll-behavior: smooth; }
+      }
+
+      #contact, .investments {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 36px 24px;
+      }
+
+      .investments {
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, auto);
+      }
+
+      #contact nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      #contact h2 { margin: 0 0 4px; }
+      #contact a, .investments a { margin: 0; text-wrap: pretty; color: var(--secondaryLabel); }
+      #contact a:hover, .investments a:hover { color: var(--tertiaryLabel); }
+
+      @media (max-width: 840px) {
+        #contact, .investments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .investments { grid-template-rows: repeat(10, auto); }
+      }
+
+      @media (max-width: 420px) {
+        #contact, .investments { grid-template-columns: 1fr; }
+        .investments { grid-template-rows: repeat(20, auto); }
+      }
+
+      .site-header nav {
+        display: flex;
+        gap: clamp(12px, 2vw, 28px);
+        margin-inline-start: auto;
+      }
+
+      .site-header nav a { margin: 0; }
+
+      main .date { margin: 0 0 12px; padding-top: 0; }
+      main section header p { color: var(--secondaryLabel); }
+
+      @media (max-width: 360px) {
+        .site-header h1 { font-size: 0.9375rem; }
+        .site-header nav { font-size: 0.8125rem; gap: 8px; }
+      }
+
+      main {
+        padding-block: clamp(48px, 6vw, 96px);
+        row-gap: clamp(64px, 9vw, 160px);
+      }
+
+      /* Account for the header's own inset and let the gallery bleed right. */
+      main section {
+        margin-inline: calc(-1 * var(--edge)) calc(-1 * var(--gutter));
+      }
+
+      .app-icon {
+        border-radius: 23%;
+        corner-shape: superellipse(1.5);
+      }
+
+      .project-link picture { display: flex; }
+
+      main section[hidden] { display: none; }
+      .portrait { border-radius: 50%; }
+      main .portrait { margin-bottom: 8px; }
+
+      .row {
+        --card-radius: 20px;
+        border-radius: var(--card-radius) 0 0 var(--card-radius);
+        corner-shape: superellipse(1.5);
+      }
+
+      .row > div {
+        position: relative;
+        background: var(--tertiarySystemBackground);
+        border-radius: var(--card-radius);
+        corner-shape: superellipse(1.5);
         overflow: hidden;
       }
-      body {
-        background-color: #fff;
+
+      .canvas-gallery > div:not(.loaded) {
+        background: var(--systemFill);
       }
-      @media (prefers-color-scheme: dark) {
-        body {
-          background-color: #222;
-        }
-      }
-      iframe {
+
+      .canvas-gallery :is(img, video) {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
-        border: none;
+        object-fit: contain;
+        box-sizing: border-box;
       }
+
+      .beside main .investing {
+        grid-template-columns: minmax(0, 1fr);
+        margin-inline: 0;
+        gap: 14px;
+      }
+
+      .investing h2 { margin: 0; }
+
+      .investments {
+        row-gap: 10px;
+        justify-items: start;
+      }
+
+      .investments a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* The source marks include transparent padding. */
+      .investments a::before {
+        content: "";
+        flex: none;
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask: var(--mark) center / var(--scale, 200%) no-repeat;
+      }
+
+      .captioned-row {
+        padding-bottom: calc(8px + 1.125rem);
+        border-bottom-left-radius: 0;
+      }
+
+      /* Keep the fixed lower corner at the card edge, above the captions. */
+      .captioned-row::before {
+        content: "";
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        align-self: flex-end;
+        flex: none;
+        --mask-size: calc(var(--card-radius) + 4px);
+        width: var(--mask-size);
+        height: var(--mask-size);
+        margin-right: calc(-1 * (var(--mask-size) + var(--gap)));
+        border-bottom-left-radius: var(--card-radius);
+        corner-shape: superellipse(1.5);
+        box-shadow: 0 0 0 var(--card-radius) var(--secondarySystemBackground);
+        clip-path: inset(2px 2px 0 0);
+        pointer-events: none;
+      }
+
+      .captioned-row > div {
+        overflow: visible;
+      }
+
+      .captioned-row :is(img, video) {
+        border-radius: inherit;
+        corner-shape: inherit;
+      }
+
+      .captioned-row span {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        line-height: 1.125rem;
+        font-size: 0.75rem;
+        color: var(--tertiaryLabel);
+      }
+
+      .beside .project-link {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 0;
+      }
+
+      .project-link h2 { color: var(--label); }
+      .project-link h2:hover { color: var(--secondaryLabel); }
+
+      @media (max-width: 640px) {
+        .beside main section {
+          grid-template-columns: minmax(0, 1fr);
+          margin-inline-start: 0;
+        }
+
+        .beside section header { padding-inline: 0 var(--gutter); }
+
+        section header:has(.date) {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          align-items: last baseline;
+          column-gap: 8px;
+        }
+
+        section header p { grid-column: 1 / -1; }
+        section header .date { margin: 0; }
+      }
+
     </style>
   </head>
-  <body>
-    <iframe src="https://article.app/jordan/jordan-singer?embed=true"></iframe>
+  <body class="beside">
+    <header class="site-header">
+      <h1><a href="/"><img class="portrait" src="/images/jsngr.jpg" width="32" height="32" alt="">Jordan Singer</a></h1>
+      <nav aria-label="Page navigation">
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section hidden>
+        <header>
+          <img class="icon portrait" src="/images/jsngr.jpg" alt="">
+          <p>I build my ideas</p>
+        </header>
+        <div class="row" role="group" aria-label="Jordan Singer">
+          <div style="--ratio: 1"></div>
+          <div style="--ratio: 3/2"></div>
+          <div style="--ratio: 4/5"></div>
+          <div style="--ratio: 16/9"></div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <a class="project-link" href="https://mainframe.app/">
+            <img class="icon app-icon" src="/layouts/icons/mainframe-x.jpg" alt="">
+            <h2>Mainframe</h2>
+          </a>
+          <span class="date">2026–</span>
+        </header>
+        <div class="row canvas-gallery" role="group" aria-label="Mainframe">
+          <!-- https://x.com/jsngr/status/2119919551358046450 -->
+          <div style="--ratio: 3558/2508">
+            <img src="/images/mainframe/intro-1080.webp"
+              srcset="/images/mainframe/intro-640.webp 640w, /images/mainframe/intro-1080.webp 1080w, /images/mainframe/intro-1600.webp 1600w, /images/mainframe/intro-2400.webp 2400w, /images/mainframe/intro-3558.webp 3558w"
+              sizes="(max-width: 640px) 500px, (max-width: 1024px) 530px, (min-aspect-ratio: 2/1) 42.6vw, max(398px, 55.4svh)"
+              width="3558" height="2508" fetchpriority="high"
+              alt="Mainframe’s design canvas on a blue background, with agent chat, a dashboard prototype and frame properties">
+          </div>
+          <!-- https://x.com/mainframe/status/2126378368597946817 quotes https://x.com/atlou_/status/2126360184721162379 -->
+          <div style="--ratio: 9/16">
+            <video muted loop playsinline preload="none" width="720" height="1280"
+              data-poster="/images/mainframe/mobile-poster.webp" data-src="/images/mainframe/mobile.mp4"
+              aria-label="Mainframe Mobile demo showing a designer exploring a widget canvas on iPhone"></video>
+          </div>
+          <!-- https://x.com/jsngr/status/2121643521933496517 -->
+          <div style="--ratio: 9/16">
+            <video muted loop playsinline preload="none" width="540" height="960"
+              data-poster="/images/mainframe/ios-canvas.webp" data-src="/images/mainframe/ios-canvas.mp4"
+              aria-label="Interacting with an iPhone Wi-Fi setup screen on the Mainframe canvas"></video>
+          </div>
+          <!-- https://x.com/jsngr/status/2121313982875378039 -->
+          <div style="--ratio: 1432/864">
+            <video muted loop playsinline preload="none" width="1432" height="864"
+              data-poster="/images/mainframe/collaboration.webp" data-src="/images/mainframe/collaboration.mp4"
+              aria-label="Collaborative editing in two Mainframe windows showing the same product"></video>
+          </div>
+          <!-- https://pbs.twimg.com/media/HYn5MtBW4AAasyF?format=jpg&name=large -->
+          <div style="--ratio: 1770/1516">
+            <img loading="lazy" decoding="async" src="/images/mainframe/sidebar-960.webp"
+              srcset="/images/mainframe/sidebar-480.webp 480w, /images/mainframe/sidebar-960.webp 960w, /images/mainframe/sidebar-1440.webp 1440w, /images/mainframe/sidebar-1770.webp 1770w"
+              sizes="auto, max(327px, 45.54svh)" width="1770" height="1516"
+              alt="Mainframe’s project sidebar and Orchestrator conversation beside the design canvas">
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <a class="project-link" href="https://blog.mainfra.me/p/say-hello-to-cobot">
+            <img loading="lazy" decoding="async" class="icon cobot" src="/layouts/icons/cobotapp-x.jpg" alt="">
+            <h2>Cobot</h2>
+          </a>
+          <time class="date" datetime="2025">2025</time>
+        </header>
+        <!-- https://blog.mainfra.me/p/say-hello-to-cobot and https://blog.mainfra.me/p/whats-new-home-feed -->
+        <div class="row canvas-gallery" role="group" aria-label="Cobot">
+          <!-- https://x.com/itsmechase/status/1940136372012249208 -->
+          <div style="--ratio: 886/1920">
+            <video muted loop playsinline preload="none" width="886" height="1920"
+              data-poster="/images/cobot/chase-unboxing.webp" data-src="/images/cobot/chase-unboxing.mp4"
+              aria-label="Chase unboxes Cobot on iPhone, revealing the logo and welcome screens"></video>
+          </div>
+          <div style="--ratio: 16/9">
+            <img loading="lazy" decoding="async" src="/images/cobot/controls-1280.webp"
+              srcset="/images/cobot/controls-640.webp 640w, /images/cobot/controls-1280.webp 1280w, /images/cobot/controls-1920.webp 1920w"
+              sizes="auto, 69svh" width="3840" height="2160"
+              alt="Cobot’s glass logo, navigation tabs, Get started button and Dark mode switch">
+          </div>
+          <!-- https://x.com/cobotapp/status/1953167044288946447 -->
+          <div style="--ratio: 720/1562">
+            <video muted loop playsinline preload="none" width="720" height="1562"
+              data-poster="/images/cobot/notion.webp" data-src="/images/cobot/notion.mp4"
+              aria-label="Asking the Notion agent about Cobot’s launch date in an iPhone chat"></video>
+          </div>
+          <div style="--ratio: 1920/1080">
+            <img loading="lazy" decoding="async" src="/images/cobot/tasks-1280.webp"
+              srcset="/images/cobot/tasks-640.webp 640w, /images/cobot/tasks-1280.webp 1280w, /images/cobot/tasks-1920.webp 1920w"
+              sizes="auto, 69svh" width="1920" height="1080"
+              alt="Cobot on iPhone showing a task list and a Stripe refund request">
+          </div>
+          <!-- https://x.com/cobotapp/status/1870197195846131722 -->
+          <div style="--ratio: 1012/720">
+            <video muted loop playsinline preload="none" width="1012" height="720"
+              data-poster="/images/cobot/customize.webp" data-src="/images/cobot/customize.mp4"
+              aria-label="Customizing the appearance of Cobot on iPhone"></video>
+          </div>
+          <div style="--ratio: 1440/1080">
+            <img loading="lazy" decoding="async" src="/images/cobot/web-960.webp"
+              srcset="/images/cobot/web-480.webp 480w, /images/cobot/web-960.webp 960w, /images/cobot/web-1440.webp 1440w"
+              sizes="auto, 52svh" width="1440" height="1080"
+              alt="Cobot’s web Home Feed with a morning briefing and calendar updates">
+          </div>
+          <div style="--ratio: 1920/1080">
+            <img loading="lazy" decoding="async" src="/images/cobot/agents-1280.webp"
+              srcset="/images/cobot/agents-640.webp 640w, /images/cobot/agents-1280.webp 1280w, /images/cobot/agents-1920.webp 1920w"
+              sizes="auto, 69svh" width="1920" height="1080"
+              alt="The Cobot library and Calendar agent on iPhone">
+          </div>
+          <div style="--ratio: 1440/1080">
+            <img loading="lazy" decoding="async" src="/images/cobot/briefing-960.webp"
+              srcset="/images/cobot/briefing-480.webp 480w, /images/cobot/briefing-960.webp 960w, /images/cobot/briefing-1440.webp 1440w"
+              sizes="auto, 52svh" width="1440" height="1080"
+              alt="A morning briefing in the Cobot Home Feed on iPhone">
+          </div>
+          <div style="--ratio: 16/9">
+            <img loading="lazy" decoding="async" src="/images/cobot/mac-tasks-1280.webp"
+              srcset="/images/cobot/mac-tasks-640.webp 640w, /images/cobot/mac-tasks-1280.webp 1280w, /images/cobot/mac-tasks-1920.webp 1920w"
+              sizes="auto, 69svh" width="5120" height="2880"
+              alt="Cobot’s Tasks view on a MacBook with a team chat sidebar">
+          </div>
+          <div style="--ratio: 16/9">
+            <img loading="lazy" decoding="async" src="/images/cobot/auto-do-1280.webp"
+              srcset="/images/cobot/auto-do-640.webp 640w, /images/cobot/auto-do-1280.webp 1280w, /images/cobot/auto-do-1920.webp 1920w"
+              sizes="auto, 69svh" width="3840" height="2160"
+              alt="Close-up of Cobot’s New Task field and Auto-Do switch">
+          </div>
+          <div style="--ratio: 4/3">
+            <img loading="lazy" decoding="async" src="/images/cobot/workflow-960.webp"
+              srcset="/images/cobot/workflow-480.webp 480w, /images/cobot/workflow-960.webp 960w, /images/cobot/workflow-1440.webp 1440w"
+              sizes="auto, 52svh" width="2880" height="2160"
+              alt="Cobot’s workflow editor showing GitHub triggers for pull requests and issues">
+          </div>
+          <!-- https://pbs.twimg.com/media/GvcoqFVXQAAERNb?format=jpg&name=large -->
+          <div style="--ratio: 3/4">
+            <img loading="lazy" decoding="async" src="/images/cobot/inbox-600.webp"
+              srcset="/images/cobot/inbox-300.webp 300w, /images/cobot/inbox-600.webp 600w, /images/cobot/inbox-900.webp 900w, /images/cobot/inbox-1536.webp 1536w"
+              sizes="auto, max(210px, 29.25svh)" width="1536" height="2048"
+              alt="Cobot’s Inbox chat on a laptop summarizing spending from Uber receipts">
+          </div>
+          <!-- https://pbs.twimg.com/media/GyKIQwOXkAA-pak?format=jpg&name=4096x4096 -->
+          <div style="--ratio: 16/9">
+            <img loading="lazy" decoding="async" src="/images/cobot/mail-summary-1280.webp"
+              srcset="/images/cobot/mail-summary-640.webp 640w, /images/cobot/mail-summary-1280.webp 1280w, /images/cobot/mail-summary-1920.webp 1920w"
+              sizes="auto, 69svh" width="3840" height="2160"
+              alt="Cobot’s Mail window showing an inbox summary above the message list">
+          </div>
+          <!-- https://pbs.twimg.com/media/GltTQ5KWoAAUDO1?format=jpg&name=large -->
+          <div style="--ratio: 1774/1806">
+            <img loading="lazy" decoding="async" src="/images/cobot/voice-800.webp"
+              srcset="/images/cobot/voice-400.webp 400w, /images/cobot/voice-800.webp 800w, /images/cobot/voice-1200.webp 1200w, /images/cobot/voice-1774.webp 1774w"
+              sizes="auto, max(275px, 38.31svh)" width="1774" height="1806"
+              alt="Cobot’s glowing voice waveform above a task and chat switch">
+          </div>
+          <!-- https://pbs.twimg.com/media/GuyPABfX0AUezgy?format=jpg&name=4096x4096 -->
+          <div style="--ratio: 3770/2002">
+            <img loading="lazy" decoding="async" src="/images/cobot/mail-sidebar-1440.webp"
+              srcset="/images/cobot/mail-sidebar-720.webp 720w, /images/cobot/mail-sidebar-1440.webp 1440w, /images/cobot/mail-sidebar-2160.webp 2160w"
+              sizes="auto, max(528px, 73.45svh)" width="3770" height="2002"
+              alt="Close-up of Cobot’s Mail sidebar showing Inbox and Drafts">
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <a class="project-link" href="https://www.figma.com/blog/introducing-figma-ai/">
+            <img loading="lazy" decoding="async" class="icon app-icon" src="/layouts/icons/figma-x.jpg" alt="">
+            <h2>Figma</h2>
+          </a>
+          <span class="date">2023 — 2024</span>
+        </header>
+        <div class="row canvas-gallery captioned-row" role="group" aria-label="Figma AI">
+          <div style="--ratio: 1608/1072">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/make-prototype-1260.webp"
+              srcset="/images/figma-ai/make-prototype-630.webp 630w, /images/figma-ai/make-prototype-1260.webp 1260w, /images/figma-ai/make-prototype-1608.webp 1608w"
+              sizes="auto, max(420px, 59svh)" width="1608" height="1072"
+              alt="Make Prototype connecting recipe screens in Figma">
+            <span>Make Prototype</span>
+          </div>
+          <!-- https://www.figma.com/blog/config-2024-recap/ -->
+          <div style="--ratio: 1608/904">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/actions-menu-1500.webp"
+              srcset="/images/figma-ai/actions-menu-750.webp 750w, /images/figma-ai/actions-menu-1500.webp 1500w, /images/figma-ai/actions-menu-1608.webp 1608w"
+              sizes="auto, max(498px, 70svh)" width="1608" height="904"
+              alt="Actions Menu with Make designs highlighted above the Figma toolbar">
+            <span>Actions Menu</span>
+          </div>
+          <!-- Figma’s June 26, 2024 launch film: https://x.com/figma/status/1806010113087672709 -->
+          <div style="--ratio: 16/9">
+            <video muted loop playsinline preload="none" width="1280" height="720"
+              data-poster="/images/figma-ai/launch.webp" data-src="/images/figma-ai/launch.mp4"
+              aria-label="Figma AI launch animation showing design generation, visual search and prototyping"></video>
+            <span>Figma AI Launch</span>
+          </div>
+          <!-- Figma launch artwork from https://www.figma.com/blog/introducing-figma-ai/ -->
+          <div style="--ratio: 1080/864">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/search-1050.webp"
+              srcset="/images/figma-ai/search-525.webp 525w, /images/figma-ai/search-1050.webp 1050w, /images/figma-ai/search-1080.webp 1080w"
+              sizes="auto, max(350px, 49svh)" width="1080" height="864"
+              alt="Visual search for a lemon cake design">
+            <span>Visual Search</span>
+          </div>
+          <div style="--ratio: 1608/1072">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/translate-1260.webp"
+              srcset="/images/figma-ai/translate-630.webp 630w, /images/figma-ai/translate-1260.webp 1260w, /images/figma-ai/translate-1608.webp 1608w"
+              sizes="auto, max(420px, 59svh)" width="1608" height="1072"
+              alt="Translating a recipe into Japanese in Figma">
+            <span>Translate</span>
+          </div>
+          <div style="--ratio: 1608/1072">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/asset-search-1260.webp"
+              srcset="/images/figma-ai/asset-search-630.webp 630w, /images/figma-ai/asset-search-1260.webp 1260w, /images/figma-ai/asset-search-1608.webp 1608w"
+              sizes="auto, max(420px, 59svh)" width="1608" height="1072"
+              alt="Asset Search results with cake designs and an Insert button">
+            <span>Asset Search</span>
+          </div>
+          <div style="--ratio: 1608/1072">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/generate-content-1260.webp"
+              srcset="/images/figma-ai/generate-content-630.webp 630w, /images/figma-ai/generate-content-1260.webp 1260w, /images/figma-ai/generate-content-1608.webp 1608w"
+              sizes="auto, max(420px, 59svh)" width="1608" height="1072"
+              alt="Generate Content filling a recipe list with Potchke Salad">
+            <span>Generate Content</span>
+          </div>
+          <div style="--ratio: 1608/1072">
+            <img loading="lazy" decoding="async" src="/images/figma-ai/rename-layers-1260.webp"
+              srcset="/images/figma-ai/rename-layers-630.webp 630w, /images/figma-ai/rename-layers-1260.webp 1260w, /images/figma-ai/rename-layers-1608.webp 1608w"
+              sizes="auto, max(420px, 59svh)" width="1608" height="1072"
+              alt="Rename Layers replacing numbered layers with descriptive music player labels">
+            <span>Rename Layers</span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <a class="project-link" href="https://figma.com/ai">
+            <img loading="lazy" decoding="async" class="icon app-icon" src="/layouts/icons/diagram-x.jpg" alt="">
+            <h2>Diagram</h2>
+          </a>
+          <span class="date">2021 — 2023</span>
+        </header>
+        <div class="row canvas-gallery captioned-row" role="group" aria-label="Diagram">
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/diagram/homepage-1000.webp"
+              srcset="/images/diagram/homepage-500.webp 500w, /images/diagram/homepage-1000.webp 1000w, /images/diagram/homepage-1500.webp 1500w, /images/diagram/homepage-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Diagram homepage showing planets orbiting the Diagram logo beneath the headline “Design tools from the future.”">
+            <span>diagram.com</span>
+          </div>
+          <!-- Demos from https://ideas.ibuildmyideas.com/ -->
+          <div style="--ratio: 1280/720">
+            <video muted loop playsinline preload="none" width="1280" height="720"
+              data-poster="/images/diagram/genius.webp" data-src="/images/diagram/genius.mp4"
+              aria-label="Genius suggesting interface elements in Figma"></video>
+            <span>Genius</span>
+          </div>
+          <div style="--ratio: 2000/1714">
+            <img loading="lazy" decoding="async" src="/images/diagram/genius-collage-840.webp"
+              srcset="/images/diagram/genius-collage-420.webp 420w, /images/diagram/genius-collage-840.webp 840w, /images/diagram/genius-collage-1260.webp 1260w, /images/diagram/genius-collage-2000.webp 2000w"
+              sizes="auto, max(327px, 45.51svh)" width="2000" height="1714"
+              alt="Dark Genius interface collage showing onboarding, design prompts and component suggestions">
+            <span>Genius</span>
+          </div>
+          <div style="--ratio: 2000/791">
+            <img loading="lazy" decoding="async" src="/images/diagram/genius-panels-1350.webp"
+              srcset="/images/diagram/genius-panels-900.webp 900w, /images/diagram/genius-panels-1350.webp 1350w, /images/diagram/genius-panels-2000.webp 2000w"
+              sizes="auto, max(708px, 98.61svh)" width="2000" height="791"
+              alt="Four Genius plugin panels showing Suggestions, Auto Iterate, Auto Design and Type options">
+            <span>Genius</span>
+          </div>
+          <div style="--ratio: 1/1">
+            <img loading="lazy" decoding="async" src="/images/diagram/magician-plugin-720.webp"
+              srcset="/images/diagram/magician-plugin-360.webp 360w, /images/diagram/magician-plugin-720.webp 720w, /images/diagram/magician-plugin-1080.webp 1080w, /images/diagram/magician-plugin-1280.webp 1280w"
+              sizes="auto, max(280px, 39svh)" width="1280" height="1280"
+              alt="Magician plugin on a lavender background showing Magic Icon, Rename, Assistant, Image and Copy">
+            <span>Magician</span>
+          </div>
+          <div style="--ratio: 1280/840">
+            <video muted loop playsinline preload="none" width="1280" height="840"
+              data-poster="/images/diagram/prototyper.webp" data-src="/images/diagram/prototyper.mp4"
+              aria-label="Accessing the camera in a Figma prototype"></video>
+            <span>Prototyper</span>
+          </div>
+          <div style="--ratio: 1280/812">
+            <video muted loop playsinline preload="none" width="1280" height="812"
+              data-poster="/images/diagram/automator.webp" data-src="/images/diagram/automator.mp4"
+              aria-label="Automating design specifications in Figma"></video>
+            <span>Automator</span>
+          </div>
+          <div style="--ratio: 2000/1125">
+            <img loading="lazy" decoding="async" src="/images/diagram/automator-community-1280.webp"
+              srcset="/images/diagram/automator-community-640.webp 640w, /images/diagram/automator-community-1280.webp 1280w, /images/diagram/automator-community-1920.webp 1920w, /images/diagram/automator-community-2000.webp 2000w"
+              sizes="auto, max(498px, 69.33svh)" width="2000" height="1125"
+              alt="Automator’s Community panel behind the Text to stickies workflow">
+            <span>Automator</span>
+          </div>
+          <div style="--ratio: 1/1">
+            <img loading="lazy" decoding="async" src="/images/diagram/automator-editor-720.webp"
+              srcset="/images/diagram/automator-editor-360.webp 360w, /images/diagram/automator-editor-720.webp 720w, /images/diagram/automator-editor-1080.webp 1080w, /images/diagram/automator-editor-1280.webp 1280w"
+              sizes="auto, max(280px, 39svh)" width="1280" height="1280"
+              alt="Automator editor showing the Text to stickies workflow and properties for the selected Create sticky action">
+            <span>Automator</span>
+          </div>
+          <div style="--ratio: 4/3">
+            <img loading="lazy" decoding="async" src="/images/diagram/automator-airtable-960.webp"
+              srcset="/images/diagram/automator-airtable-480.webp 480w, /images/diagram/automator-airtable-960.webp 960w, /images/diagram/automator-airtable-1440.webp 1440w, /images/diagram/automator-airtable-1920.webp 1920w"
+              sizes="auto, max(374px, 52svh)" width="1920" height="1440"
+              alt="Automator’s Import from Airtable workflow in Figma’s dark interface">
+            <span>Automator</span>
+          </div>
+          <div style="--ratio: 1/1">
+            <img loading="lazy" decoding="async" src="/images/diagram/xdesign-720.webp"
+              srcset="/images/diagram/xdesign-360.webp 360w, /images/diagram/xdesign-720.webp 720w, /images/diagram/xdesign-1080.webp 1080w, /images/diagram/xdesign-2000.webp 2000w"
+              sizes="auto, max(280px, 39svh)" width="2000" height="2000"
+              alt="XDesign by Diagram artwork with a pencil and magic wand crossed over a colorful blueprint">
+            <span>Xdesign</span>
+          </div>
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/diagram/playground-1000.webp"
+              srcset="/images/diagram/playground-500.webp 500w, /images/diagram/playground-1000.webp 1000w, /images/diagram/playground-1500.webp 1500w, /images/diagram/playground-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Diagram Playground beta showing a prompt, a blue Continue button and its generated Tailwind code">
+            <span>Playground</span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <a class="project-link" href="https://lil.software">
+            <img loading="lazy" decoding="async" class="icon app-icon" src="/layouts/icons/lildotinc-x.jpg" alt="">
+            <h2>lil software</h2>
+          </a>
+          <span class="date">2020–22</span>
+        </header>
+        <div class="row canvas-gallery captioned-row" role="group" aria-label="lil software">
+          <div style="--ratio: 16/9">
+            <img loading="lazy" decoding="async" src="/images/lil/os-dark-1280.webp"
+              srcset="/images/lil/os-dark-640.webp 640w, /images/lil/os-dark-1280.webp 1280w, /images/lil/os-dark-1920.webp 1920w, /images/lil/os-dark-2560.webp 2560w"
+              sizes="auto, max(498px, 69.33svh)" width="3072" height="1728"
+              alt="The lil icon beside the lilOS launcher in dark mode">
+            <span>lilOS</span>
+          </div>
+          <div style="--ratio: 1200/675">
+            <img loading="lazy" decoding="async" src="/images/lil/os-1200.webp"
+              srcset="/images/lil/os-747.webp 747w, /images/lil/os-1200.webp 1200w"
+              sizes="auto, max(498px, 70svh)" width="1200" height="675"
+              alt="The lilOS launcher with Airport installed">
+            <span>lilOS</span>
+          </div>
+          <div style="--ratio: 946/2048">
+            <img loading="lazy" decoding="async" src="/images/lil/apps-360.webp"
+              srcset="/images/lil/apps-180.webp 180w, /images/lil/apps-360.webp 360w, /images/lil/apps-540.webp 540w, /images/lil/apps-946.webp 946w"
+              sizes="auto, max(130px, 18.02svh)" width="946" height="2048"
+              alt="Dark Apps screen listing eight lil apps with Get and Installed buttons">
+            <span>lil apps</span>
+          </div>
+          <div style="--ratio: 1064/720">
+            <video muted loop playsinline preload="none" width="1064" height="720"
+              data-poster="/images/lil/widgets.webp" data-src="/images/lil/widgets.mp4"
+              aria-label="Creating a widget in Figma"></video>
+            <span>lil widgets</span>
+          </div>
+          <div style="--ratio: 554/1200">
+            <img loading="lazy" decoding="async" src="/images/lil/wallet-388.webp"
+              srcset="/images/lil/wallet-194.webp 194w, /images/lil/wallet-388.webp 388w, /images/lil/wallet-554.webp 554w"
+              sizes="auto, max(130px, 19svh)" width="554" height="1200"
+              alt="A collection of digital objects in lil wallet">
+            <span>lil wallet</span>
+          </div>
+          <div style="--ratio: 1028/720">
+            <video muted loop playsinline preload="none" width="1028" height="720"
+              data-poster="/images/lil/browser.webp" data-src="/images/lil/browser.mp4"
+              aria-label="Browsing the web in lil browser on Mac"></video>
+            <span>lil browser</span>
+          </div>
+          <div style="--ratio: 1028/720">
+            <video muted loop playsinline preload="none" width="1028" height="720"
+              data-poster="/images/lil/draw.webp" data-src="/images/lil/draw.mp4"
+              aria-label="Drawing on the lil draw canvas"></video>
+            <span>lil draw</span>
+          </div>
+          <div style="--ratio: 946/2048">
+            <img loading="lazy" decoding="async" src="/images/lil/draw-shapes-360.webp"
+              srcset="/images/lil/draw-shapes-180.webp 180w, /images/lil/draw-shapes-360.webp 360w, /images/lil/draw-shapes-540.webp 540w, /images/lil/draw-shapes-946.webp 946w"
+              sizes="auto, max(130px, 18.02svh)" width="946" height="2048"
+              alt="A red rectangle, green circle and blue triangle drawn on a black canvas">
+            <span>lil draw</span>
+          </div>
+          <div style="--ratio: 554/1200">
+            <img loading="lazy" decoding="async" src="/images/lil/weather-day-388.webp"
+              srcset="/images/lil/weather-day-194.webp 194w, /images/lil/weather-day-388.webp 388w, /images/lil/weather-day-554.webp 554w"
+              sizes="auto, max(130px, 19svh)" width="554" height="1200"
+              alt="The daytime forecast in lil weather">
+            <span>lil weather</span>
+          </div>
+          <div style="--ratio: 444/960">
+            <video muted loop playsinline preload="none" width="444" height="960"
+              data-poster="/images/lil/news.webp" data-src="/images/lil/news.mp4"
+              aria-label="Swiping through headlines in lil news"></video>
+            <span>lil news</span>
+          </div>
+          <div style="--ratio: 444/960">
+            <video muted loop playsinline preload="none" width="444" height="960"
+              data-poster="/images/lil/todo.webp" data-src="/images/lil/todo.mp4"
+              aria-label="Adding and completing a task in lil todo"></video>
+            <span>lil todo</span>
+          </div>
+          <div style="--ratio: 946/2048">
+            <img loading="lazy" decoding="async" src="/images/lil/os-light-360.webp"
+              srcset="/images/lil/os-light-180.webp 180w, /images/lil/os-light-360.webp 360w, /images/lil/os-light-540.webp 540w, /images/lil/os-light-946.webp 946w"
+              sizes="auto, max(130px, 18.02svh)" width="946" height="2048"
+              alt="The lilOS home screen in light mode with twelve apps and a four-icon dock">
+            <span>lilOS</span>
+          </div>
+          <div style="--ratio: 946/2048">
+            <img loading="lazy" decoding="async" src="/images/lil/os-weather-360.webp"
+              srcset="/images/lil/os-weather-180.webp 180w, /images/lil/os-weather-360.webp 360w, /images/lil/os-weather-540.webp 540w, /images/lil/os-weather-946.webp 946w"
+              sizes="auto, max(130px, 18.02svh)" width="946" height="2048"
+              alt="The lilOS weather forecast in dark mode showing showers and thunderstorms">
+            <span>lilOS</span>
+          </div>
+          <div style="--ratio: 946/2048">
+            <img loading="lazy" decoding="async" src="/images/lil/os-calculator-360.webp"
+              srcset="/images/lil/os-calculator-180.webp 180w, /images/lil/os-calculator-360.webp 360w, /images/lil/os-calculator-540.webp 540w, /images/lil/os-calculator-946.webp 946w"
+              sizes="auto, max(130px, 18.02svh)" width="946" height="2048"
+              alt="The lilOS calculator in dark mode">
+            <span>lilOS</span>
+          </div>
+          <!-- https://x.com/jsngr/status/1376263690815672325 -->
+          <div style="--ratio: 592/1280">
+            <video muted loop playsinline preload="none" width="592" height="1280"
+              data-poster="/images/lil/os-demo.webp" data-src="/images/lil/os-demo.mp4"
+              aria-label="Jordan opening the calculator, camera, notes and news in lilOS"></video>
+            <span>lilOS</span>
+          </div>
+          <div style="--ratio: 2048/1190">
+            <img loading="lazy" decoding="async" src="/images/lil/tv-1240.webp"
+              srcset="/images/lil/tv-620.webp 620w, /images/lil/tv-1240.webp 1240w, /images/lil/tv-1860.webp 1860w, /images/lil/tv-2048.webp 2048w"
+              sizes="auto, max(482px, 67.12svh)" width="2048" height="1190"
+              alt="A TV displaying a grid of lil apps above a lil set-top box and remote">
+            <span>lil tv</span>
+          </div>
+          <div style="--ratio: 1728/1728">
+            <img loading="lazy" decoding="async" src="/images/lil/mac-box-720.webp"
+              srcset="/images/lil/mac-box-360.webp 360w, /images/lil/mac-box-720.webp 720w, /images/lil/mac-box-1080.webp 1080w, /images/lil/mac-box-1728.webp 1728w"
+              sizes="auto, max(280px, 39svh)" width="1728" height="1728"
+              alt="White Mac software box with a silver lil logo">
+            <span>lil software</span>
+          </div>
+          <div style="--ratio: 1728/1728">
+            <img loading="lazy" decoding="async" src="/images/lil/mac-disc-720.webp"
+              srcset="/images/lil/mac-disc-360.webp 360w, /images/lil/mac-disc-720.webp 720w, /images/lil/mac-disc-1080.webp 1080w, /images/lil/mac-disc-1728.webp 1728w"
+              sizes="auto, max(280px, 39svh)" width="1728" height="1728"
+              alt="Silver lil software disc for Mac with five app icons">
+            <span>lil software</span>
+          </div>
+          <div style="--ratio: 2880/1992">
+            <img loading="lazy" decoding="async" src="/images/lil/calculator-front-1040.webp"
+              srcset="/images/lil/calculator-front-520.webp 520w, /images/lil/calculator-front-1040.webp 1040w, /images/lil/calculator-front-1560.webp 1560w, /images/lil/calculator-front-2080.webp 2080w"
+              sizes="auto, max(405px, 56.39svh)" width="2880" height="1992"
+              alt="Front of lil calculator with a silver keypad and a display showing zero">
+            <span>lil calculator</span>
+          </div>
+          <div style="--ratio: 2880/1992">
+            <img loading="lazy" decoding="async" src="/images/lil/calculator-back-1040.webp"
+              srcset="/images/lil/calculator-back-520.webp 520w, /images/lil/calculator-back-1040.webp 1040w, /images/lil/calculator-back-1560.webp 1560w, /images/lil/calculator-back-2080.webp 2080w"
+              sizes="auto, max(405px, 56.39svh)" width="2880" height="1992"
+              alt="Back of lil calculator with a recessed battery cover">
+            <span>lil calculator</span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <a class="project-link" href="https://cash.app">
+            <img loading="lazy" decoding="async" class="icon app-icon" src="/layouts/icons/cashapp-x.jpg" alt="">
+            <h2>Cash App</h2>
+          </a>
+          <span class="date">2017 — 2021</span>
+        </header>
+        <div class="row canvas-gallery" role="group" aria-label="Cash App">
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/cash-app/generations-1000.webp"
+              srcset="/images/cash-app/generations-500.webp 500w, /images/cash-app/generations-1000.webp 1000w, /images/cash-app/generations-1500.webp 1500w, /images/cash-app/generations-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Four generations of Cash App’s green payment keypad, each showing $35">
+          </div>
+          <div style="--ratio: 2000/1125">
+            <img loading="lazy" decoding="async" src="/images/cash-app/overview-1280.webp"
+              srcset="/images/cash-app/overview-640.webp 640w, /images/cash-app/overview-1280.webp 1280w, /images/cash-app/overview-1920.webp 1920w, /images/cash-app/overview-2000.webp 2000w"
+              sizes="auto, max(498px, 69.33svh)" width="2000" height="1125"
+              alt="Colorful Cash App wireframes showing the card, green keypad, chart and activity list">
+          </div>
+          <div style="--ratio: 923/2000">
+            <img loading="lazy" decoding="async" src="/images/cash-app/green-keypad-360.webp"
+              srcset="/images/cash-app/green-keypad-180.webp 180w, /images/cash-app/green-keypad-360.webp 360w, /images/cash-app/green-keypad-540.webp 540w, /images/cash-app/green-keypad-923.webp 923w"
+              sizes="auto, max(130px, 18svh)" width="923" height="2000"
+              alt="Cash App’s green payment keypad showing $0 and the Request and Pay buttons">
+          </div>
+          <div style="--ratio: 2000/1535">
+            <img loading="lazy" decoding="async" src="/images/cash-app/borrow-screens-1000.webp"
+              srcset="/images/cash-app/borrow-screens-500.webp 500w, /images/cash-app/borrow-screens-1000.webp 1000w, /images/cash-app/borrow-screens-1500.webp 1500w, /images/cash-app/borrow-screens-2000.webp 2000w"
+              sizes="auto, max(365px, 50.82svh)" width="2000" height="1535"
+              alt="Cash App Borrow screens showing a $200 limit, $150 available and upcoming repayments">
+          </div>
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/cash-app/keypad-1000.webp"
+              srcset="/images/cash-app/keypad-500.webp 500w, /images/cash-app/keypad-1000.webp 1000w, /images/cash-app/keypad-1500.webp 1500w, /images/cash-app/keypad-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Cash App payment keypad showing $0 and the Request and Pay buttons">
+          </div>
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/cash-app/stacked-1000.webp"
+              srcset="/images/cash-app/stacked-500.webp 500w, /images/cash-app/stacked-1000.webp 1000w, /images/cash-app/stacked-1500.webp 1500w, /images/cash-app/stacked-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Illustration of stacked Cash App screens with a green payment keypad and colorful contacts">
+          </div>
+          <div style="--ratio: 2000/1396">
+            <img loading="lazy" decoding="async" src="/images/cash-app/editor-1040.webp"
+              srcset="/images/cash-app/editor-520.webp 520w, /images/cash-app/editor-1040.webp 1040w, /images/cash-app/editor-1560.webp 1560w, /images/cash-app/editor-2000.webp 2000w"
+              sizes="auto, max(402px, 55.88svh)" width="2000" height="1396"
+              alt="Cash App editor with a text input selected between the Elements and Properties panels">
+          </div>
+          <div style="--ratio: 2000/1125">
+            <img loading="lazy" decoding="async" src="/images/cash-app/welcome-1280.webp"
+              srcset="/images/cash-app/welcome-640.webp 640w, /images/cash-app/welcome-1280.webp 1280w, /images/cash-app/welcome-1920.webp 1920w, /images/cash-app/welcome-2000.webp 2000w"
+              sizes="auto, max(498px, 69.33svh)" width="2000" height="1125"
+              alt="Cash App storyboard showing a green checkmark expanding from the welcome screen into the payment keypad">
+          </div>
+          <div style="--ratio: 2000/1125">
+            <img loading="lazy" decoding="async" src="/images/cash-app/confirmation-1280.webp"
+              srcset="/images/cash-app/confirmation-640.webp 640w, /images/cash-app/confirmation-1280.webp 1280w, /images/cash-app/confirmation-1920.webp 1920w, /images/cash-app/confirmation-2000.webp 2000w"
+              sizes="auto, max(498px, 69.33svh)" width="2000" height="1125"
+              alt="Cash App payment confirmations in light and dark modes, account verification and Chase Bank login">
+          </div>
+          <div style="--ratio: 2000/1125">
+            <img loading="lazy" decoding="async" src="/images/cash-app/sheets-1280.webp"
+              srcset="/images/cash-app/sheets-640.webp 640w, /images/cash-app/sheets-1280.webp 1280w, /images/cash-app/sheets-1920.webp 1920w, /images/cash-app/sheets-2000.webp 2000w"
+              sizes="auto, max(498px, 69.33svh)" width="2000" height="1125"
+              alt="Four Cash App wireframes showing a screen, stacked sheets, a bottom sheet and a centered dialog">
+          </div>
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/cash-app/bitcoin-1000.webp"
+              srcset="/images/cash-app/bitcoin-500.webp 500w, /images/cash-app/bitcoin-1000.webp 1000w, /images/cash-app/bitcoin-1500.webp 1500w, /images/cash-app/bitcoin-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Two Cash App Bitcoin screens with blue price charts and Buy and Sell buttons">
+          </div>
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/cash-app/cash-card-1000.webp"
+              srcset="/images/cash-app/cash-card-500.webp 500w, /images/cash-app/cash-card-1000.webp 1000w, /images/cash-app/cash-card-1500.webp 1500w, /images/cash-app/cash-card-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Cash App balance and Cash Card screens with an active Lyft Boost">
+          </div>
+          <div style="--ratio: 2000/1422">
+            <img loading="lazy" decoding="async" src="/images/cash-app/onboarding-1000.webp"
+              srcset="/images/cash-app/onboarding-500.webp 500w, /images/cash-app/onboarding-1000.webp 1000w, /images/cash-app/onboarding-1500.webp 1500w, /images/cash-app/onboarding-2000.webp 2000w"
+              sizes="auto, max(394px, 54.86svh)" width="2000" height="1422"
+              alt="Cash App onboarding collage showing phone or email entry, Cash Card ordering and the welcome screen">
+          </div>
+        </div>
+      </section>
+      <section>
+        <header>
+          <h2>More</h2>
+        </header>
+        <div class="row canvas-gallery captioned-row" role="group" aria-label="More">
+          <div style="--ratio: 2880/2048">
+            <img loading="lazy" decoding="async" src="/images/more/fullmoon-1170.webp"
+              srcset="/images/more/fullmoon-630.webp 630w, /images/more/fullmoon-1170.webp 1170w, /images/more/fullmoon-1800.webp 1800w"
+              sizes="auto, max(394px, 55svh)" width="2880" height="2048"
+              alt="fullmoon on iPhone showing setup, local model installation and a chat about the full moon">
+            <span>fullmoon</span>
+          </div>
+          <div style="--ratio: 1920/1080">
+            <img loading="lazy" decoding="async" src="/images/more/fullmoon-lunar-1280.webp"
+              srcset="/images/more/fullmoon-lunar-640.webp 640w, /images/more/fullmoon-lunar-1280.webp 1280w, /images/more/fullmoon-lunar-1920.webp 1920w"
+              sizes="auto, max(498px, 70svh)" width="1920" height="1080"
+              alt="A fullmoon chat window floating above a lunar landscape">
+            <span>fullmoon</span>
+          </div>
+          <div style="--ratio: 1268/720">
+            <video muted loop playsinline preload="none" width="1268" height="720"
+              data-poster="/images/more/swiftui-figma.webp" data-src="/images/more/swiftui-figma.mp4"
+              aria-label="Figma interface built in SwiftUI"></video>
+            <span>SwiftUI experiments</span>
+          </div>
+          <div style="--ratio: 1200/675">
+            <img loading="lazy" decoding="async" src="/images/more/xcode-1200.webp"
+              srcset="/images/more/xcode-747.webp 747w, /images/more/xcode-1200.webp 1200w"
+              sizes="auto, max(498px, 70svh)" width="1200" height="675"
+              alt="Xcode on iPad">
+            <span>SwiftUI experiments</span>
+          </div>
+          <div style="--ratio: 1200/675">
+            <img loading="lazy" decoding="async" src="/images/more/finder-1200.webp"
+              srcset="/images/more/finder-747.webp 747w, /images/more/finder-1200.webp 1200w"
+              sizes="auto, max(498px, 70svh)" width="1200" height="675"
+              alt="Finder in SwiftUI">
+            <span>SwiftUI experiments</span>
+          </div>
+          <div style="--ratio: 1200/844">
+            <img loading="lazy" decoding="async" src="/images/more/rdio-1194.webp"
+              srcset="/images/more/rdio-597.webp 597w, /images/more/rdio-1194.webp 1194w, /images/more/rdio-1200.webp 1200w"
+              sizes="auto, max(399px, 56svh)" width="1200" height="844"
+              alt="Rdio music library">
+            <span>SwiftUI experiments</span>
+          </div>
+          <div style="--ratio: 1200/838">
+            <img loading="lazy" decoding="async" src="/images/more/ipod-1200.webp"
+              srcset="/images/more/ipod-601.webp 601w, /images/more/ipod-1200.webp 1200w"
+              sizes="auto, max(401px, 56svh)" width="1200" height="838"
+              alt="iPod with a click wheel">
+            <span>SwiftUI experiments</span>
+          </div>
+          <div style="--ratio: 1028/720">
+            <video muted loop playsinline preload="none" width="1028" height="720"
+              data-poster="/images/more/swiftui-wallet.webp" data-src="/images/more/swiftui-wallet.mp4"
+              aria-label="Wallet cards in SwiftUI"></video>
+            <span>SwiftUI experiments</span>
+          </div>
+          <div style="--ratio: 554/1200">
+            <img loading="lazy" decoding="async" src="/images/more/airport-invite-388.webp"
+              srcset="/images/more/airport-invite-194.webp 194w, /images/more/airport-invite-388.webp 388w, /images/more/airport-invite-554.webp 554w"
+              sizes="auto, max(130px, 19svh)" width="554" height="1200"
+              alt="An Airport invitation on iPhone">
+            <span>Airport</span>
+          </div>
+          <div style="--ratio: 540/960">
+            <video muted loop playsinline preload="none" width="540" height="960"
+              data-poster="/images/more/airport-ios.webp" data-src="/images/more/airport-ios.mp4"
+              aria-label="Scanning an Airport boarding pass for the web"></video>
+            <span>Airport</span>
+          </div>
+          <div style="--ratio: 1200/844">
+            <img loading="lazy" decoding="async" src="/images/more/airport-mac-1194.webp"
+              srcset="/images/more/airport-mac-597.webp 597w, /images/more/airport-mac-1194.webp 1194w, /images/more/airport-mac-1200.webp 1200w"
+              sizes="auto, max(399px, 56svh)" width="1200" height="844"
+              alt="Airport for Mac">
+            <span>Airport</span>
+          </div>
+          <!-- https://ideas.ibuildmyideas.com/media/1292796680228741120-EfDvsXnWAAESdld.jpg -->
+          <div style="--ratio: 1200/830">
+            <img loading="lazy" decoding="async" src="/images/more/airport-explore-1200.webp"
+              srcset="/images/more/airport-explore-607.webp 607w, /images/more/airport-explore-1200.webp 1200w"
+              sizes="auto, max(405px, 57svh)" width="1200" height="830"
+              alt="Airport app discovery and categories">
+            <span>Airport</span>
+          </div>
+          <!-- Excerpt at 0:36 from https://ideas.ibuildmyideas.com/media/1418323971020316678-6INlB5uV4ZROqWh2.mp4 -->
+          <div style="--ratio: 1278/720">
+            <video muted loop playsinline preload="none" width="1278" height="720"
+              data-poster="/images/more/airport-update.webp" data-src="/images/more/airport-update.mp4"
+              aria-label="Excerpt from the 2021 Airport ecosystem walkthrough"></video>
+            <span>Airport</span>
+          </div>
+          <div style="--ratio: 1200/874">
+            <img loading="lazy" decoding="async" src="/images/more/assistant-1153.webp"
+              srcset="/images/more/assistant-577.webp 577w, /images/more/assistant-1153.webp 1153w, /images/more/assistant-1200.webp 1200w"
+              sizes="auto, max(385px, 54svh)" width="1200" height="874"
+              alt="Giving Assistant a written command in Sketch">
+            <span>Assistant 1.0</span>
+          </div>
+          <div style="--ratio: 1280/800">
+            <video muted loop playsinline preload="none" width="1280" height="800"
+              data-poster="/images/more/paint.webp" data-src="/images/more/paint.mp4"
+              aria-label="Painting shapes in Sketch with text commands"></video>
+            <span>Paint for Sketch</span>
+          </div>
+          <div style="--ratio: 2024/1012">
+            <img loading="lazy" decoding="async" src="/images/more/iphone-nano-1680.webp"
+              srcset="/images/more/iphone-nano-840.webp 840w, /images/more/iphone-nano-1680.webp 1680w, /images/more/iphone-nano-2024.webp 2024w"
+              sizes="auto, max(560px, 78svh)" width="2024" height="1012"
+              alt="iPhone 13 nano concept">
+          </div>
+          <div style="--ratio: 1920/1518">
+            <img loading="lazy" decoding="async" src="/images/more/widgets-1062.webp"
+              srcset="/images/more/widgets-531.webp 531w, /images/more/widgets-1062.webp 1062w, /images/more/widgets-1594.webp 1594w"
+              sizes="auto, max(355px, 50svh)" width="1920" height="1518"
+              alt="Widgets on an iOS 6 home screen">
+          </div>
+          <div style="--ratio: 2048/2048">
+            <img loading="lazy" decoding="async" src="/images/more/trackpad-840.webp"
+              srcset="/images/more/trackpad-420.webp 420w, /images/more/trackpad-840.webp 840w, /images/more/trackpad-1260.webp 1260w"
+              sizes="auto, max(280px, 39svh)" width="2048" height="2048"
+              alt="iPhone with a trackpad">
+          </div>
+          <div style="--ratio: 1893/3012">
+            <img loading="lazy" decoding="async" src="/images/more/ipod-x-528.webp"
+              srcset="/images/more/ipod-x-264.webp 264w, /images/more/ipod-x-528.webp 528w, /images/more/ipod-x-792.webp 792w"
+              sizes="auto, max(176px, 25svh)" width="1893" height="3012"
+              alt="iPod X concept">
+          </div>
+          <div style="--ratio: 1536/1536">
+            <img loading="lazy" decoding="async" src="/images/more/watch-840.webp"
+              srcset="/images/more/watch-420.webp 420w, /images/more/watch-840.webp 840w, /images/more/watch-1260.webp 1260w"
+              sizes="auto, max(280px, 39svh)" width="1536" height="1536"
+              alt="Apple Calculator Watch">
+          </div>
+          <div style="--ratio: 4096/2821">
+            <img loading="lazy" decoding="async" src="/images/more/ibook-1220.webp"
+              srcset="/images/more/ibook-610.webp 610w, /images/more/ibook-1220.webp 1220w, /images/more/ibook-1829.webp 1829w"
+              sizes="auto, max(407px, 57svh)" width="4096" height="2821"
+              alt="2021 iBook concept">
+          </div>
+          <div style="--ratio: 1536/2048">
+            <img loading="lazy" decoding="async" src="/images/more/display-630.webp"
+              srcset="/images/more/display-315.webp 315w, /images/more/display-630.webp 630w, /images/more/display-945.webp 945w"
+              sizes="auto, max(210px, 30svh)" width="1536" height="2048"
+              alt="Cinema Studio Display">
+          </div>
+          <div style="--ratio: 1402/962">
+            <img loading="lazy" decoding="async" src="/images/more/mini-1224.webp"
+              srcset="/images/more/mini-612.webp 612w, /images/more/mini-1224.webp 1224w, /images/more/mini-1402.webp 1402w"
+              sizes="auto, max(409px, 57svh)" width="1402" height="962"
+              alt="Dynamic Island mini">
+          </div>
+          <div style="--ratio: 960/960">
+            <video muted loop playsinline preload="none" width="960" height="960"
+              data-poster="/images/more/island.webp" data-src="/images/more/island.mp4"
+              aria-label="Dragging the Dynamic Island"></video>
+          </div>
+          <div style="--ratio: 1200/860">
+            <img loading="lazy" decoding="async" src="/images/more/channels-1172.webp"
+              srcset="/images/more/channels-586.webp 586w, /images/more/channels-1172.webp 1172w, /images/more/channels-1200.webp 1200w"
+              sizes="auto, max(391px, 55svh)" width="1200" height="860"
+              alt="Channels interface concept">
+          </div>
+          <div style="--ratio: 540/960">
+            <video muted loop playsinline preload="none" width="540" height="960"
+              data-poster="/images/more/calendar.webp" data-src="/images/more/calendar.mp4"
+              aria-label="Calendar interaction study"></video>
+          </div>
+          <div style="--ratio: 1222/720">
+            <video muted loop playsinline preload="none" width="1222" height="720"
+              data-poster="/images/more/dependencies.webp" data-src="/images/more/dependencies.mp4"
+              aria-label="Visualizing dependencies"></video>
+          </div>
+          <div style="--ratio: 1040/720">
+            <video muted loop playsinline preload="none" width="1040" height="720"
+              data-poster="/images/more/messages.webp" data-src="/images/more/messages.mp4"
+              aria-label="Layout experiment"></video>
+          </div>
+          <!-- https://x.com/jsngr/status/1709916591880634830 -->
+          <div style="--ratio: 720/1560">
+            <video muted loop playsinline preload="none" width="720" height="1560"
+              data-poster="/images/more/genmoji.webp" data-src="/images/more/genmoji.mp4"
+              aria-label="Generating emoji from text prompts and browsing the history in genmoji"></video>
+            <span>genmoji</span>
+          </div>
+        </div>
+      </section>
+      <section class="investing">
+        <h2 id="investing-heading"><a href="https://lil.fund">Investing</a></h2>
+        <!-- Portfolio from lil.fund, plus the before.co masthead and Corner lettering traced from the supplied reference. -->
+        <div class="investments" role="group" aria-labelledby="investing-heading">
+          <a href="https://antimetal.com" style="--mark: url(/images/investing/antimetal.svg); --scale: 190%">Antimetal</a>
+          <a href="https://before.co" style="--mark: url(/images/investing/before.svg); --scale: 90%">Before</a>
+          <a href="https://braintrust.dev" style="--mark: url(/images/investing/braintrust.svg)">Braintrust</a>
+          <a href="https://campsite.com" style="--mark: url(/images/investing/campsite.svg); --scale: 180%">Campsite</a>
+          <a href="https://www.corner.inc" style="--mark: url(/images/investing/corner.svg); --scale: 100%">Corner</a>
+          <a href="https://cosmos.so" style="--mark: url(/images/investing/cosmos.svg); --scale: 225%">Cosmos</a>
+          <a href="https://doji.com" style="--mark: url(/images/investing/doji.svg); --scale: 175%">Doji</a>
+          <a href="https://friend.com" style="--mark: url(/images/investing/friend.svg); --scale: 165%">Friend</a>
+          <a href="https://infinitemachine.com" style="--mark: url(/images/investing/im.svg)">Infinite Machine</a>
+          <a href="https://interaction.co" style="--mark: url(/images/investing/interaction.svg)">Interaction</a>
+          <a href="https://meadow.so" style="--mark: url(/images/investing/meadow.svg)">Meadow</a>
+          <a href="https://paper.design" style="--mark: url(/images/investing/paper.svg)">Paper</a>
+          <a href="https://paradigmai.com" style="--mark: url(/images/investing/paradigm.svg)">Paradigm</a>
+          <a href="https://patinasystems.com" style="--mark: url(/images/investing/patina.svg)">Patina</a>
+          <a href="https://tryprofound.com" style="--mark: url(/images/investing/profound.svg)">Profound</a>
+          <a href="https://raindrop.ai" style="--mark: url(/images/investing/raindrop.svg)">Raindrop</a>
+          <a href="https://turfsports.com" style="--mark: url(/images/investing/turf.svg); --scale: 175%">Turf</a>
+          <a href="https://turntable.so" style="--mark: url(/images/investing/turntable.svg)">Turntable</a>
+          <a href="https://visualelectric.com" style="--mark: url(/images/investing/ve.svg); --scale: 175%">Visual Electric</a>
+          <a href="https://wabi.ai" style="--mark: url(/images/investing/wabi.svg)">Wabi</a>
+        </div>
+      </section>
+      <footer id="contact">
+        <div>
+          <nav aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <a href="mailto:singer@hey.com">Email</a>
+            <a href="https://x.com/jsngr">X</a>
+            <a href="https://instagram.com/jordansinger">Instagram</a>
+            <a href="https://linkedin.com/in/jordansinger">LinkedIn</a>
+            <a href="https://github.com/jordansinger">GitHub</a>
+            <a href="https://ibuildmyideas.substack.com">Substack</a>
+          </nav>
+        </div>
+        <div>
+          <nav aria-labelledby="speaking-heading">
+            <h2 id="speaking-heading">Speaking</h2>
+            <a href="https://www.youtube.com/watch?v=8Dm5EoJW764">AI for UI</a>
+            <a href="https://www.youtube.com/watch?v=_JMmdM00048">How Figma thinks about AI</a>
+            <a href="https://www.youtube.com/watch?v=bslH4Mv1ZHA">Designing with AI</a>
+            <a href="https://www.youtube.com/watch?v=KKzHc8wz1uw">Diagram pitch deck</a>
+            <a href="https://www.youtube.com/watch?v=fpYmcsszClo">Playing with Plugins</a>
+          </nav>
+        </div>
+        <div>
+          <nav aria-labelledby="features-heading">
+            <h2 id="features-heading">Features</h2>
+            <a href="https://firstofkind.transistor.fm/episodes/jordan-singer-lil-empire">First of Kind with Soleio</a>
+            <a href="https://www.youtube.com/watch?v=zWzqEgWxZQM">Dive Club</a>
+            <a href="https://www.figma.com/blog/what-is-good-design-in-the-age-of-ai/">Figma on good design</a>
+            <a href="https://www.youtube.com/watch?v=JufWy5uW1xc">Generative Now</a>
+            <a href="https://www.fastcompany.com/90939386/figma-dylan-field-dev-mode-future-ai-adobe">Fast Company</a>
+            <a href="https://www.figma.com/blog/ai-the-next-chapter-in-design/">Figma on AI</a>
+            <a href="https://meridian.mercury.com/jordan-singer">Meridian by Mercury</a>
+            <a href="https://www.notboring.co/p/the-founders-letter-jordan-singer">Not Boring</a>
+            <a href="https://www.nytimes.com/2020/11/24/science/artificial-intelligence-ai-gpt3.html">The New York Times</a>
+            <a href="https://web.archive.org/web/20240126073050/https://www.protocol.com/testflight-app-store">Protocol</a>
+          </nav>
+        </div>
+      </footer>
+    </main>
+    <script>
+      function markLoaded(event) {
+        event.target.parentElement.classList.add("loaded");
+      }
+
+      document.querySelectorAll(".canvas-gallery img").forEach(image => {
+        if (image.complete && image.naturalWidth) image.parentElement.classList.add("loaded");
+        else image.addEventListener("load", markLoaded, { once: true });
+      });
+
+      // Gallery videos use data-src and data-poster to defer both requests.
+      const visibleVideos = new Set();
+
+      function playInline(video) {
+        if (document.hidden) return;
+        if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
+        if (video.dataset.src && !video.src) video.src = video.dataset.src;
+        video.play().catch(() => {
+          // Leave the poster visible if the browser blocks autoplay.
+        });
+      }
+
+      const galleryObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            visibleVideos.add(video);
+            playInline(video);
+          } else {
+            visibleVideos.delete(video);
+            video.pause();
+          }
+        }
+      });
+
+      document.querySelectorAll(".row video").forEach(video => {
+        video.addEventListener("loadeddata", markLoaded, { once: true });
+        video.controls = false;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "none";
+        galleryObserver.observe(video);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        for (const video of visibleVideos) {
+          if (document.hidden) video.pause();
+          else playInline(video);
+        }
+      });
+    </script>
   </body>
 </html>
